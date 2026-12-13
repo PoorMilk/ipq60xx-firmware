@@ -1,0 +1,11 @@
+#!/bin/sh
+# 首次启动跑一次 CoreMark，结果写入 /root/coremark.log
+# 想重跑：rm /root/.coremark-done 后重启
+[ -f /root/.coremark-done ] && exit 0
+[ -x /usr/bin/coremark ] || exit 0
+(
+	sleep 120
+	/usr/bin/coremark > /root/coremark.log 2>&1
+	touch /root/.coremark-done
+) >/dev/null 2>&1 &
+exit 0
