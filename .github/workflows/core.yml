@@ -191,6 +191,12 @@ jobs:
 
           make defconfig -j$(nproc) && make clean -j$(nproc)
 
+      - name: Show Selected Packages
+        run: |
+          cd ./wrt/
+          echo "===== key packages in .config ====="
+          grep -E "^CONFIG_(PACKAGE_(luci-app-(openclash|lucky|ttyd|homeproxy|upnp|samba4|natmapt|gecoosac|wolultra|ddns-go)|ttyd|luci-theme-bootstrap|luci-i18n-ttyd-zh-cn)|LUCI_APP_OPENCLASH_INCLUDE_CORE)=" .config || echo "(none matched)"
+
       - name: Prepare Rust Toolchain
         if: ${{ !inputs.WRT_TEST }}
         run: |
