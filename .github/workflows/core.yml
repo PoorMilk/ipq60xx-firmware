@@ -317,9 +317,10 @@ jobs:
 
       - name: Release Firmware
         if: ${{ !inputs.WRT_TEST }}
-        uses: softprops/action-gh-release@master
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ipq60xx-${{env.WRT_DATE}}
+          name: IPQ60XX 固件
           files: ./wrt/upload/*.bin
           body: |
             IPQ60XX 平台固件包（内含多机型），按需取用。
