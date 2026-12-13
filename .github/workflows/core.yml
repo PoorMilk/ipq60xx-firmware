@@ -176,6 +176,25 @@ jobs:
           $GITHUB_WORKSPACE/Scripts/Handles.sh
           $GITHUB_WORKSPACE/.github/scripts/prepare-i2c-tools.sh
 
+      - name: Prepare OpenClash Core
+        if: ${{ !inputs.WRT_TEST }}
+        run: |
+          CORE_URL="https://raw.githubusercontent.com/vernesong/OpenClash/core/master/meta/clash-linux-arm64.tar.gz"
+          DEST="$GITHUB_WORKSPACE/files/etc/openclash/core"
+          mkdir -p "$DEST"
+
+          for i in 1 2 3 4; do
+            if curl -fSL --connect-timeout 30 --retry 2 -o /tmp/clash_meta.tar.gz "$CORE_URL"; then
+              break
+            fi
+            echo "download retry $i"; sleep 8
+          done
+
+          tar -xzf /tmp/clash_meta.tar.gz -C /tmp clash
+          install -m0755 /tmp/clash "$DEST/clash_meta"
+          "$DEST/clash_meta" -v 2>/dev/null | head -1 || true
+          ls -lh "$DEST/"
+
       - name: Apply Overlay Files
         run: |
           cd ./wrt/
