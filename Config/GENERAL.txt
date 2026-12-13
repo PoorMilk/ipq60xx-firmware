@@ -5,9 +5,7 @@ CONFIG_LUCI_APP_OPENCLASH_INCLUDE_CORE=y
 CONFIG_PACKAGE_ttyd=y
 CONFIG_PACKAGE_luci-app-ttyd=y
 CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=y
-#DDNS
-CONFIG_PACKAGE_luci-app-ddns-go=y
-#反向代理
+#DDNS + 反向代理 + 证书申请（Lucky 一体，不再单独装 ddns-go）
 CONFIG_PACKAGE_luci-app-lucky=y
 #增加插件
 CONFIG_PACKAGE_luci-app-autoreboot=y
