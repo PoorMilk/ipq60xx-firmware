@@ -1,11 +1,9 @@
 #!/bin/sh
-# 首次启动跑一次 CoreMark，结果写入 /root/coremark.log
-# 想重跑：rm /root/.coremark-done 后重启
-[ -f /root/.coremark-done ] && exit 0
-[ -x /usr/bin/coremark ] || exit 0
+# 开机 2 分钟后跑一次 CoreMark，结果写入 /etc/bench.log（LuCI 首页显示 CpuMark 分数）
+# 复用 packages feed 自带的 /etc/coremark.sh，跑完它会自删 04:00 的 cron
+[ -x /etc/coremark.sh ] || exit 0
 (
 	sleep 120
-	/usr/bin/coremark > /root/coremark.log 2>&1
-	touch /root/.coremark-done
+	/etc/coremark.sh
 ) >/dev/null 2>&1 &
 exit 0
