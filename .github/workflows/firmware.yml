@@ -31,7 +31,7 @@ jobs:
     uses: ./.github/workflows/core.yml
     with:
       WRT_CONFIG: ${{matrix.CONFIG}}
-      WRT_THEME: vantage
+      WRT_THEME: bootstrap
       WRT_NAME: OWRT
       WRT_SSID: OWRT
       WRT_WORD: 12345678
@@ -40,5 +40,5 @@ jobs:
       WRT_REPO: https://github.com/${{matrix.SOURCE}}.git
       WRT_BRANCH: ${{matrix.BRANCH}}
       WRT_SOURCE: ${{matrix.SOURCE}}
-      WRT_PACKAGE: ${{inputs.PACKAGE || 'CONFIG_PACKAGE_luci-app-openclash=y\nCONFIG_PACKAGE_luci-app-ddns-go=y'}}
+      WRT_PACKAGE: ${{inputs.PACKAGE || ''}}
       WRT_TEST: ${{inputs.TEST || false}}
