@@ -28,6 +28,12 @@ clone_theme() {
 
 clone_theme luci-theme-footstrap https://github.com/VizzleTF/luci-theme-footstrap main luci-theme-footstrap
 clone_theme luci-theme-7dollar   https://github.com/itsmaiGe/luci-theme-7dollar main
+# OpenWrt master 的 luci.mk 会用宿主 ucode 预编译 .ut 模板（ucode -T -c），
+# 7dollar 的模板 import 了主题自带的 ucode 模块 luci.7dollar，编译期找不到该模块会直接报错。
+# 像 luci.mk 对 luci.core 那样把它声明为运行时动态链接即可（luci.mk 里是 ?=，这里覆盖生效）。
+if ! grep -q 'dynlink=luci\.7dollar' package/luci-theme-7dollar/Makefile; then
+	sed -i 's|^include \$(TOPDIR)/feeds/luci/luci\.mk|LUCI_UT_CFLAGS?=no-interp,dynlink=luci.core,dynlink=luci.7dollar,dynlink=digest,dynlink=log,dynlink=nl80211,dynlink=resolv,dynlink=rtnl,dynlink=ubus,dynlink=uci,dynlink=uloop\n&|' package/luci-theme-7dollar/Makefile
+fi
 clone_theme luci-theme-aurora    https://github.com/eamonxg/luci-theme-aurora master
 clone_theme luci-theme-maofan    https://github.com/huladabang/luci-theme-maofan main packages/luci-theme-maofan
 clone_theme luci-theme-vantage   https://github.com/anothaDev/luci-theme-vantage main luci-theme-vantage
