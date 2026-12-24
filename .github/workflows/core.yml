@@ -72,6 +72,11 @@ jobs:
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
+          # ubuntu-26.04 runner 上 php8.5-fpm 的 postinst 会 invoke-rc.d restart 失败（无 systemd bus），
+          # 导致 apt 配置阶段 exit 100；用 policy-rc.d 让 invoke-rc.d 跳过服务启停
+          printf '#!/bin/sh\nexit 101\n' | sudo tee /usr/sbin/policy-rc.d >/dev/null
+          sudo chmod +x /usr/sbin/policy-rc.d
+
           sudo apt-get -yqq purge firefox
           sudo apt-get -yqq update
           sudo apt-get -yqq full-upgrade
