@@ -10,6 +10,17 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPORT_DIR="${GITHUB_WORKSPACE:-$PWD}/build-reports"
 mkdir -p "$REPORT_DIR"
 
+# 上游已把 Rust 工具链并入主树（include/rust-values.mk，默认 RUST_TOOLCHAIN_PREBUILT
+# 自动下载预编译工具链），packages feed 不再有 lang/rust；此时无需也不应再打补丁。
+if [ ! -f "$RUST_FEED/rust-values.mk" ]; then
+	if [ -f "$PWD/include/rust-values.mk" ]; then
+		echo "Rust toolchain now handled by upstream (include/rust-values.mk); skip prebuilt patch."
+		exit 0
+	fi
+	echo "neither feeds/packages/lang/rust/rust-values.mk nor include/rust-values.mk exists" >&2
+	exit 1
+fi
+
 # Ask the feed for its target triple so CI and OpenWrt use the same mapping.
 RUST_TARGET=$(make --no-print-directory -s -f - TOPDIR="$PWD" ci-rust-target <<'MAKE'
 include $(TOPDIR)/rules.mk
