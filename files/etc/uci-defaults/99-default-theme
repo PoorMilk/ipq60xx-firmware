@@ -1,8 +1,7 @@
 #!/bin/sh
-# 保持固件默认主题为 Bootstrap：
-# 各第三方主题自带的 30_luci-theme-* 脚本会在首次启动时把自己设为当前主题，
-# 本脚本排在它们之后执行，把当前主题改回 Bootstrap。
-# 所有已安装的主题都会出现在「系统 → 语言和样式」里，可随时切换。
-uci -q set luci.main.mediaurlbase='/luci-static/bootstrap'
+# 保持固件默认主题为 Design（本固件唯一安装的主题）：
+# design 主题自带的 30_luci-theme-design 会在首次启动时注册主题并设为当前主题，
+# 本脚本排在它之后执行再确认一遍，避免升级/异常情况回到不存在的主题。
+uci -q set luci.main.mediaurlbase='/luci-static/design'
 uci -q commit luci
 exit 0

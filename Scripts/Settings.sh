@@ -28,8 +28,8 @@ sed -i "s/hostname='.*'/hostname='$WRT_NAME'/g" $CFG_FILE
 echo "CONFIG_PACKAGE_luci=y" >> ./.config
 echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-theme-$WRT_THEME=y" >> ./.config
-#bootstrap 为原生主题，不存在配套的 luci-app-* 与 luci-app-*-config
-if [ "$WRT_THEME" != "bootstrap" ]; then
+#只有 aurora 带配套的 luci-app-aurora-config；bootstrap / design 没有 luci-app-*
+if [ "$WRT_THEME" = "aurora" ]; then
 	echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
 	echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
 fi

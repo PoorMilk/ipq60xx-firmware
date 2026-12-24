@@ -31,7 +31,7 @@ jobs:
     uses: ./.github/workflows/core.yml
     with:
       WRT_CONFIG: ${{matrix.CONFIG}}
-      WRT_THEME: bootstrap
+      WRT_THEME: design
       WRT_NAME: LY1800
       WRT_SSID: OWRT
       WRT_WORD: 12345678
